@@ -1,56 +1,202 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>Duo | Despesas do casal</title>
-<style>
-:root{--bg:#f6f7f5;--paper:#fff;--ink:#202e29;--muted:#68756f;--line:#e3e8e3;--green:#235d49;--light:#e9f3ec;--orange:#9b602d;--shadow:0 5px 22px #19392a08;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--ink);background:var(--bg);font-size:14px}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button,a,input,select{outline-offset:4px}button{cursor:pointer}a{color:inherit;text-decoration:none}button:disabled{cursor:not-allowed;opacity:.55}.app{display:grid;grid-template-columns:226px minmax(0,1fr);min-height:100vh}.sidebar{padding:28px 18px;background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:11px;margin:0 10px 37px;font-size:29px;letter-spacing:-1.8px;font-weight:800}.mark{display:grid;place-items:center;width:35px;height:35px;background:var(--green);color:white;border-radius:12px;font-size:23px;letter-spacing:0}.small{font-size:12px;color:var(--muted)}.nav{display:grid;gap:5px}.nav button{display:flex;align-items:center;gap:11px;border:0;background:none;text-align:left;padding:13px 12px;border-radius:9px;color:var(--muted);font-weight:600}.nav button.active{background:var(--light);color:var(--green)}.nav svg{width:19px;height:19px}.sidefoot{margin-top:auto;padding:14px 10px;display:grid;gap:12px}.pair{display:flex;align-items:center;gap:8px}.avatar{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font-weight:700;font-size:12px;color:var(--green);background:#dfeee5}.avatar.l{color:#86562f;background:#f5e7d6}.main{padding:30px 36px 45px;max-width:1500px;width:100%;margin:auto;align-self:start}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:24px}.eyebrow{font-size:11px;letter-spacing:1.1px;text-transform:uppercase;font-weight:750;color:var(--muted)}h1{font-size:29px;letter-spacing:-1px;margin:5px 0 0}h2{font-size:17px;letter-spacing:-.3px;margin:0}h3{font-size:14px;margin:0}.actions,.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;border:1px solid var(--line);background:white;border-radius:9px;padding:8px 13px;color:var(--ink);font-weight:650;white-space:nowrap}.btn.primary{background:var(--green);border-color:var(--green);color:#fff}.btn:hover{filter:brightness(.97)}.btn svg{width:15px;height:15px}.status{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}.dot{width:8px;height:8px;border-radius:50%;background:#a0a8a3}.dot.live{background:#31936a}.dot.demo{background:#cb8739}.notice{background:#fff6e5;border:1px solid #f0dfbd;color:#76501e;padding:11px 14px;border-radius:10px;margin-bottom:17px;line-height:1.5}.notice.error{background:#fff1ef;border-color:#f4cfcb;color:#9e3731}.monthbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 17px}.monthnav{display:flex;gap:6px;align-items:center}.monthnav input{background:white;border:1px solid var(--line);border-radius:9px;padding:8px 10px;color:var(--ink);min-height:38px}.monthnav button{width:35px;padding:0}.monthnav #today{width:auto;padding:8px 11px}.hero{display:grid;grid-template-columns:minmax(270px,1.2fr) minmax(0,1.8fr);gap:14px;margin-bottom:16px}.balance{background:#214f40;border-radius:17px;padding:23px 24px;color:white;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--shadow);position:relative;overflow:hidden}.balance:after{content:'';position:absolute;width:170px;height:170px;border:1px solid #ffffff18;border-radius:50%;right:-68px;top:-62px;box-shadow:0 0 0 25px #ffffff09,0 0 0 50px #ffffff06;pointer-events:none}.balance .eyebrow{color:#c0d8cb}.balance strong{display:block;font-size:clamp(28px,3.5vw,43px);line-height:1.12;letter-spacing:-1.8px;margin:13px 0 5px;font-variant-numeric:tabular-nums}.balance .sub{color:#c3d8cc;font-size:12px;margin-top:18px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat,.panel{border:1px solid var(--line);background:var(--paper);border-radius:14px;box-shadow:var(--shadow)}.stat{padding:15px 17px;min-width:0}.stat .label{color:var(--muted);font-size:12px;font-weight:600}.stat .value{font-size:clamp(19px,2.5vw,26px);letter-spacing:-.6px;font-weight:750;margin:7px 0 3px;white-space:nowrap;font-variant-numeric:tabular-nums}.panel{padding:20px;min-width:0;margin-bottom:15px}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:16px}.panelhead .small{margin-top:4px}.two{display:grid;grid-template-columns:1fr 1fr;gap:15px}.payrow{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px;margin:16px 0}.payrow .bar{grid-column:1/-1}.bar{height:8px;border-radius:100px;background:#edf0ec;overflow:hidden}.bar span{display:block;height:100%;border-radius:100px;background:var(--green)}.bar.l span{background:#b88a58}.cat{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:13px 0}.cat .bar{grid-column:1/-1;height:6px}.cat b,.payrow b{font-variant-numeric:tabular-nums;font-size:13px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:left}th{font-size:11px;color:var(--muted);font-weight:650;padding:11px 9px;border-bottom:1px solid var(--line)}td{padding:12px 9px;border-bottom:1px solid #eef1ed;font-size:13px}tr:last-child td{border-bottom:0}td.money,th.money{text-align:right;font-variant-numeric:tabular-nums}td.desc{white-space:normal;min-width:160px;max-width:350px;font-weight:650}.tag{display:inline-block;border-radius:6px;background:#eff3ef;padding:4px 7px;color:#52645a;font-size:11px}.person{display:inline-flex;align-items:center;gap:6px}.person .avatar{width:24px;height:24px;font-size:11px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.filters input,.filters select{min-height:37px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 10px;min-width:0;color:var(--ink)}.filters input{flex:1;min-width:140px}.empty{text-align:center;padding:38px 10px;color:var(--muted)}.empty b{display:block;color:var(--ink);margin-bottom:6px}.futuregrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}.futurecard{padding:15px;border:1px solid var(--line);border-radius:10px;background:#fafbf9}.futurecard strong{display:block;font-size:20px;margin:6px 0}.gate{max-width:540px;margin:9vh auto 0;padding:30px;border:1px solid var(--line);background:#fff;border-radius:18px;box-shadow:var(--shadow)}.gate h2{font-size:24px;margin:12px 0 8px}.gate p{line-height:1.6;color:var(--muted)}.gate .actions{margin-top:20px}.gate details{margin-top:22px;font-size:13px;color:var(--muted)}.gate summary{cursor:pointer}.gate input{display:block;width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;margin:9px 0}.mobilebrand{display:none}.hidden,[hidden]{display:none!important}.footer{color:var(--muted);font-size:11px;margin:10px 0}.count{font-size:12px;color:var(--muted)}.linkbtn{color:var(--green);border:0;background:transparent;font-weight:650;padding:4px}.warn{color:var(--orange)}.neg{color:#a64b41}.pos{color:var(--green)}@media(max-width:1050px){.app{grid-template-columns:190px minmax(0,1fr)}.main{padding:24px}.hero{grid-template-columns:1fr}.balance{min-height:160px}.stat .value{font-size:24px}}@media(max-width:690px){.app{display:block}.sidebar{height:auto;position:sticky;top:0;z-index:5;padding:9px 10px 7px;display:block;border-right:0;border-bottom:1px solid var(--line)}.sidebar .brand{display:none}.nav{display:flex;gap:3px;justify-content:space-around}.nav button{flex:1;flex-direction:column;gap:4px;text-align:center;padding:8px 3px;font-size:10px;white-space:nowrap}.nav svg{width:18px;height:18px}.sidefoot{display:none}.main{padding:18px 13px 32px}.mobilebrand{display:block;color:var(--green);font-size:18px;font-weight:800;letter-spacing:-.8px}h1{font-size:25px}.top{margin-bottom:16px}.top .actions .btn{font-size:12px;padding:7px 9px}.hero{gap:10px}.balance{padding:20px}.stats{gap:8px}.stat{padding:12px}.stat .value{font-size:20px}.two{grid-template-columns:1fr;gap:0}.panel{padding:15px}.gate{margin:3vh auto;padding:20px}.monthbar{gap:7px}.monthnav input{width:166px}.footer{line-height:1.5}}
-</style>
-<script src="https://accounts.google.com/gsi/client" async defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teste de Carrinho | Nutridata</title>
+  <style>
+    *{box-sizing:border-box}
+    html,body{
+      margin:0;
+      padding:0;
+      width:100%;
+      font-family:Arial,Helvetica,sans-serif;
+      background:transparent;
+      color:#0B2D4D;
+    }
+    body{padding:18px}
+    .wrap{
+      max-width:760px;
+      margin:0 auto;
+    }
+    .card{
+      background:#F5F8F5;
+      border-radius:22px;
+      padding:34px 30px;
+      text-align:center;
+    }
+    .eyebrow{
+      margin:0 0 8px;
+      font-size:12px;
+      font-weight:800;
+      letter-spacing:1.2px;
+      text-transform:uppercase;
+      color:#49A942;
+    }
+    h1{
+      margin:0 0 12px;
+      font-size:32px;
+      line-height:1.12;
+      color:#0B2D4D;
+    }
+    .intro{
+      margin:0 auto 24px;
+      max-width:590px;
+      font-size:15px;
+      line-height:1.55;
+      color:#56616B;
+    }
+    .products{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+      margin:0 0 20px;
+      text-align:left;
+    }
+    .product{
+      background:#FFFFFF;
+      border:1px solid #DFE7E1;
+      border-radius:14px;
+      padding:16px;
+    }
+    .product strong{
+      display:block;
+      margin-bottom:5px;
+      font-size:15px;
+    }
+    .product span{
+      font-size:12px;
+      color:#6B7780;
+    }
+    button{
+      width:100%;
+      min-height:52px;
+      border:0;
+      border-radius:999px;
+      padding:14px 22px;
+      background:#49A942;
+      color:#FFFFFF;
+      font-size:15px;
+      font-weight:800;
+      cursor:pointer;
+    }
+    button:disabled{
+      opacity:.65;
+      cursor:wait;
+    }
+    #status{
+      display:none;
+      margin-top:16px;
+      border-radius:14px;
+      padding:15px 16px;
+      font-size:14px;
+      line-height:1.5;
+    }
+    .working{
+      display:block !important;
+      background:#EEF7EF;
+      color:#285C2A;
+    }
+    .ok{
+      display:block !important;
+      background:#EEF7EF;
+      color:#285C2A;
+    }
+    .error{
+      display:block !important;
+      background:#FFF2F0;
+      color:#9C2D24;
+    }
+    .note{
+      margin:14px 0 0;
+      font-size:11px;
+      line-height:1.45;
+      color:#7A858D;
+    }
+    @media(max-width:600px){
+      body{padding:10px}
+      .card{padding:26px 18px;border-radius:18px}
+      h1{font-size:27px}
+      .products{grid-template-columns:1fr}
+    }
+  </style>
 </head>
-<body><div class="app"><aside class="sidebar"><div class="brand"><span class="mark">↔</span>duo<span style="color:#4c9876">.</span></div><nav class="nav" aria-label="Navegação"><button data-view="overview" class="active"><span data-icon="home"></span>Visão geral</button><button data-view="expenses"><span data-icon="list"></span>Despesas</button><button data-view="installments"><span data-icon="calendar"></span>Parcelas</button><button data-view="transfers"><span data-icon="transfer"></span>Repasses</button><button data-view="closing"><span data-icon="check"></span>Fechamento</button></nav><div class="sidefoot"><div class="pair"><span class="avatar">T</span><span class="avatar l">L</span><div><b>Thomas &amp; Laísa</b><div class="small">Finanças compartilhadas</div></div></div><a class="small" href="https://docs.google.com/spreadsheets/d/1kf1GF-fepadcT6SBD1xJeZ5ruQ0QbfWmfNGiDeaBZiE/edit" target="_blank" rel="noopener noreferrer">Abrir planilha ↗</a></div></aside>
-<main class="main"><header class="top"><div><div class="mobilebrand">duo.</div><div class="eyebrow">Finanças do casal</div><h1 id="heading">Visão geral</h1></div><div class="actions"><span class="status"><span id="statusdot" class="dot"></span><span id="status">Desconectado</span></span><button id="refresh" class="btn" hidden><span data-icon="refresh"></span>Atualizar</button><button id="auth" class="btn primary">Conectar Google</button></div></header><div id="notice" class="notice" role="status" hidden></div>
-<section id="gate" class="gate"><div class="mark">↔</div><h2>Suas contas, em um só lugar.</h2><p>Conecte a conta Google que tem acesso à planilha Duo. Os dados são lidos diretamente do Google Sheets e não ficam salvos no site.</p><div class="actions"><button class="btn primary" id="gateAuth">Conectar Google</button><button class="btn" id="demo">Ver demonstração</button></div><details id="setup"><summary>Configuração do painel (primeiro acesso)</summary><p>Insira o ID de cliente OAuth da aplicação Web do Google Cloud. Não insira senha, token ou client secret.</p><label for="clientInput">Client ID OAuth</label><input id="clientInput" placeholder="...apps.googleusercontent.com" autocomplete="off" spellcheck="false"><button class="btn" id="saveClient">Salvar configuração</button><p>O ID público fica salvo neste navegador. Para os dois acessos, configure o ID no código antes de publicar.</p></details></section>
-<div id="dashboard" hidden><div class="monthbar"><div class="monthnav"><button class="btn" id="prev" aria-label="Mês anterior">‹</button><input type="month" id="month" aria-label="Mês de referência"><button class="btn" id="next" aria-label="Próximo mês">›</button><button class="btn" id="today">Atual</button></div><div class="small" id="sync">Referência mensal • BRL</div></div><section id="view"></section><div class="footer">Duo • Os meses são independentes. Lançamentos e correções pelo ChatGPT ou pela <a href="https://docs.google.com/spreadsheets/d/1kf1GF-fepadcT6SBD1xJeZ5ruQ0QbfWmfNGiDeaBZiE/edit" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">planilha</a>. Nenhum dado financeiro é publicado no GitHub.</div></div></main></div>
-<script>
-'use strict';
-// Configure apenas o ID público de cliente OAuth. Nunca use um client secret aqui.
-const CONFIG = { clientId: '', spreadsheetId: '1kf1GF-fepadcT6SBD1xJeZ5ruQ0QbfWmfNGiDeaBZiE' };
-const SCOPE='https://www.googleapis.com/auth/spreadsheets.readonly';
-const $=id=>document.getElementById(id), brl=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}), money=c=>brl.format(c/100), cents=n=>Math.round(Number(n)*100), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const paths={home:'<path d="M3 10 12 3l9 7v10H3z"/><path d="M9 20v-7h6v7"/>',list:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/>',transfer:'<path d="M4 7h15l-4-4m4 14H4l4 4M19 7l-4 4M4 17l4-4"/>',check:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',refresh:'<path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/>'};
-for(const n of document.querySelectorAll('[data-icon]'))n.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[n.dataset.icon]}</svg>`;
-const currentMonth=()=>{let p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit'}).formatToParts(new Date());return p.find(x=>x.type==='year').value+'-'+p.find(x=>x.type==='month').value};
-const shift=(m,n)=>{let [y,mo]=m.split('-').map(Number),d=new Date(Date.UTC(y,mo-1+n,1));return d.toISOString().slice(0,7)};
-function dateISO(v){if(typeof v==='number'&&Number.isFinite(v)&&v>0)return new Date(Date.UTC(1899,11,30)+Math.floor(v)*864e5).toISOString().slice(0,10);let s=String(v??'').trim(),m=s.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);if(m)return `${m[3]}-${m[2]}-${m[1]}`;m=s.match(/^(\d{2})\/(\d{4})$/);if(m)return `${m[2]}-${m[1]}-01`;if(/^\d{4}-\d{2}(-\d{2})?$/.test(s))return s.length===7?s+'-01':s;return ''}
-const monthOf=v=>dateISO(v).slice(0,7), fmtDate=s=>s?s.split('-').reverse().join('/'):'—', fmtMonth=m=>m?new Intl.DateTimeFormat('pt-BR',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(m+'-01T00:00:00Z')):'—';
-const normalizeName=s=>String(s??'').trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();const person=s=>normalizeName(s)==='thomas'?'Thomas':normalizeName(s)==='laisa'?'Laísa':'';
-let state={mode:'off',view:'overview',month:currentMonth(),expenses:[],transfers:[],issues:[],token:null,expiry:0,loaded:null,search:'',payer:'',cat:'',loading:false};
-function parse(rows,kind){let result=[],issues=[],seen=new Set();for(let [i,r] of rows.entries()){if(i===0||!r.some(v=>v!==''&&v!=null))continue;let id=String(r[0]??'').trim(),date=dateISO(r[1]),month=monthOf(r[2]);if(!id||!month||!date||seen.has(id)){issues.push(`${kind}, linha ${i+1}: ID/data inválido ou duplicado`);continue}seen.add(id);if(kind==='Despesas'){let amount=cents(r[6]),t=cents(r[7]),l=cents(r[8]),payer=person(r[5]),part=Number(r[9]),total=Number(r[10]);if(!payer||!String(r[3]??'').trim()||[r[6],r[7],r[8]].some(x=>typeof x!=='number')||![amount,t,l].every(Number.isFinite)||amount<=0||t<0||l<0||t+l!==amount||!Number.isInteger(part)||!Number.isInteger(total)||part<1||total<part){issues.push(`${kind}, linha ${i+1}: valor, divisão, pagador ou parcela inválidos`);continue}result.push({id,date,month,description:String(r[3]),category:String(r[4]||'Outros'),payer,amount,t,l,part,total,purchase:String(r[11]||id),by:String(r[12]||''),note:String(r[13]||'')})}else{let from=person(r[3]),to=person(r[4]),amount=cents(r[5]);if(!from||!to||from===to||typeof r[5]!=='number'||!Number.isFinite(amount)||amount<=0){issues.push(`${kind}, linha ${i+1}: repasse inválido`);continue}result.push({id,date,month,from,to,amount,by:String(r[6]||''),note:String(r[7]||'')})}}return {result,issues}}
-function summary(e,r){let s={total:0,paidT:0,paidL:0,shareT:0,shareL:0,pixT:0,pixL:0,balance:0,count:e.length};for(let x of e){s.total+=x.amount;s[x.payer==='Thomas'?'paidT':'paidL']+=x.amount;s.shareT+=x.t;s.shareL+=x.l}for(let x of r)s[x.from==='Thomas'?'pixT':'pixL']+=x.amount;s.balance=s.paidT-s.shareT+s.pixT-s.pixL;return s}
-const monthData=()=>({e:state.expenses.filter(x=>x.month===state.month),r:state.transfers.filter(x=>x.month===state.month)});const who=b=>b>0?'Laísa deve a Thomas':b<0?'Thomas deve à Laísa':'Contas acertadas';const pct=(a,b)=>b?Math.min(100,Math.max(0,a/b*100)):0;const av=p=>`<span class="person"><span class="avatar ${p==='Laísa'?'l':''}">${p==='Laísa'?'L':'T'}</span>${esc(p)}</span>`;
-const sorted=a=>[...a].sort((x,y)=>y.date.localeCompare(x.date)||y.id.localeCompare(x.id));
-const empty=(msg='Nenhum registro neste mês.')=>`<div class="empty"><b>${esc(msg)}</b>Os lançamentos feitos pelo ChatGPT aparecem após atualizar.</div>`;
-function expenseTable(e){return e.length?`<div class="tablewrap"><table><thead><tr><th>Data da compra</th><th>Descrição</th><th>Categoria</th><th>Pagador</th><th>Parcela</th><th class="money">Valor</th><th class="money">Thomas</th><th class="money">Laísa</th></tr></thead><tbody>${e.map(x=>`<tr><td>${fmtDate(x.date)}</td><td class="desc" title="${esc(x.note)}">${esc(x.description)}</td><td><span class="tag">${esc(x.category)}</span></td><td>${av(x.payer)}</td><td>${x.total>1?x.part+'/'+x.total:'À vista'}</td><td class="money"><b>${money(x.amount)}</b></td><td class="money">${money(x.t)}</td><td class="money">${money(x.l)}</td></tr>`).join('')}</tbody></table></div>`:empty()}
-function transferTable(r){return r.length?`<div class="tablewrap"><table><thead><tr><th>Data do PIX</th><th>De</th><th>Para</th><th>Referência</th><th class="money">Valor</th><th>Observações</th></tr></thead><tbody>${sorted(r).map(x=>`<tr><td>${fmtDate(x.date)}</td><td>${av(x.from)}</td><td>${av(x.to)}</td><td>${esc(fmtMonth(x.month))}</td><td class="money"><b>${money(x.amount)}</b></td><td class="desc">${esc(x.note)}</td></tr>`).join('')}</tbody></table></div>`:empty('Nenhum repasse neste mês.')}
-const stat=(label,value,sub)=>`<div class="stat"><div class="label">${label}</div><div class="value">${value}</div><div class="small">${sub}</div></div>`;
-function hero(s){return `<div class="hero"><div class="balance"><div><div class="eyebrow">Saldo entre vocês</div><strong>${money(Math.abs(s.balance))}</strong><div>${who(s.balance)}</div></div><div class="sub">Já descontados os repasses do mês</div></div><div class="stats">${stat('Total de despesas',money(s.total),`${s.count} lançamento${s.count===1?'':'s'}`)}${stat('Repasses realizados',money(s.pixT+s.pixL),'PIX entre vocês')}${stat('Thomas pagou',money(s.paidT),`Sua parte: ${money(s.shareT)}`)}${stat('Laísa pagou',money(s.paidL),`Sua parte: ${money(s.shareL)}`)}</div></div>`}
-function panel(title,sub,body,action=''){return `<section class="panel"><div class="panelhead"><div><h2>${title}</h2>${sub?`<div class="small">${sub}</div>`:''}</div>${action}</div>${body}</section>`}
-function overview(e,r,s){let cats=new Map();for(let x of e)cats.set(x.category,(cats.get(x.category)||0)+x.amount);return hero(s)+`<div class="two">${panel('Quem pagou','Distribuição das despesas', ['Thomas','Laísa'].map((p,i)=>{let val=i?s.paidL:s.paidT;return `<div class="payrow">${av(p)}<b>${money(val)} · ${Math.round(pct(val,s.total))}%</b><div class="bar ${i?'l':''}"><span style="width:${pct(val,s.total)}%"></span></div></div>`}).join(''))}${panel('Gastos por categoria','Composição do mês',cats.size?[...cats].sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="cat"><span>${esc(k)}</span><b>${money(v)}</b><div class="bar"><span style="width:${pct(v,s.total)}%"></span></div></div>`).join(''):empty('Sem gastos por categoria.'))}</div>`+panel('Últimos lançamentos','Despesas do mês selecionado',expenseTable(sorted(e).slice(0,6)),`<button class="linkbtn" data-go="expenses">Ver todas →</button>`)}
-function expenses(e){let cats=[...new Set(e.map(x=>x.category))].sort();if(state.cat&&!cats.includes(state.cat))state.cat='';let options=cats.map(c=>`<option value="${esc(c)}" ${state.cat===c?'selected':''}>${esc(c)}</option>`).join('');return panel('Extrato de despesas','Cada parcela pertence ao mês de referência.',`<div class="filters"><input id="search" placeholder="Buscar descrição…" aria-label="Buscar descrição" value="${esc(state.search)}"><select id="payer" aria-label="Filtrar pagador"><option value="">Todos os pagadores</option><option ${state.payer==='Thomas'?'selected':''}>Thomas</option><option ${state.payer==='Laísa'?'selected':''}>Laísa</option></select><select id="cat" aria-label="Filtrar categoria"><option value="">Todas as categorias</option>${options}</select></div><div id="expenseResults"></div>`,`<button class="btn" id="csv">Exportar CSV</button>`)}
-function filtered(e){return sorted(e.filter(x=>(!state.payer||x.payer===state.payer)&&(!state.cat||x.category===state.cat)&&(!state.search||normalizeName(x.description+' '+x.note).includes(normalizeName(state.search)))))}
-function updateExpenseResults(){let e=filtered(monthData().e);$('expenseResults').innerHTML=`<p class="count">${e.length} lançamento(s) · ${money(e.reduce((a,x)=>a+x.amount,0))}</p>`+expenseTable(e)}
-function installments(){let future=state.expenses.filter(x=>x.total>1&&x.month>=state.month),months=new Map();for(let x of future)months.set(x.month,(months.get(x.month)||0)+x.amount);let list=[...months].sort((a,b)=>a[0].localeCompare(b[0]));let grouped=new Map();for(let x of future){if(!grouped.has(x.purchase))grouped.set(x.purchase,[]);grouped.get(x.purchase).push(x)}let cards=`<div class="futuregrid">${list.map(([m,v])=>`<div class="futurecard"><div class="small">${esc(fmtMonth(m))}</div><strong>${money(v)}</strong><div class="small">${future.filter(x=>x.month===m).length} parcela(s)</div></div>`).join('')}</div>`;let rows=[...grouped.values()].map(g=>{g.sort((a,b)=>a.month.localeCompare(b.month));let x=g[0];return `<tr><td class="desc">${esc(x.description)}</td><td>${av(x.payer)}</td><td>${g.length} de ${x.total}</td><td>${esc(fmtMonth(x.month))}</td><td>${esc(fmtMonth(g.at(-1).month))}</td><td class="money"><b>${money(g.reduce((a,z)=>a+z.amount,0))}</b></td></tr>`}).join('');return panel('Parcelas previstas',`A partir de ${esc(fmtMonth(state.month))}, incluindo o mês selecionado.`,future.length?cards+`<div class="count">Total previsto: <b>${money(future.reduce((a,x)=>a+x.amount,0))}</b></div>`:empty('Nenhuma parcela prevista.'))+panel('Compras parceladas','Apenas parcelas registradas na planilha; não indica pagamento efetivo.',rows?`<div class="tablewrap"><table><thead><tr><th>Compra</th><th>Pagador</th><th>Parcelas previstas</th><th>Primeira referência</th><th>Última referência</th><th class="money">Saldo previsto</th></tr></thead><tbody>${rows}</tbody></table></div>`:empty('Nenhuma compra parcelada.'))}
-function closing(s,r){return hero(s)+panel('Conferência do fechamento','Cálculo por competência, sem transportar dívidas anteriores.',`<div class="tablewrap"><table><thead><tr><th>Composição</th><th class="money">Thomas</th><th class="money">Laísa</th></tr></thead><tbody><tr><td>Total pago</td><td class="money">${money(s.paidT)}</td><td class="money">${money(s.paidL)}</td></tr><tr><td>Responsabilidade individual</td><td class="money">${money(s.shareT)}</td><td class="money">${money(s.shareL)}</td></tr><tr><td>Saldo antes de repasses</td><td class="money">${money(s.paidT-s.shareT)}</td><td class="money">${money(s.paidL-s.shareL)}</td></tr><tr><td>PIX enviados</td><td class="money">${money(s.pixT)}</td><td class="money">${money(s.pixL)}</td></tr><tr><td>PIX recebidos</td><td class="money">${money(s.pixL)}</td><td class="money">${money(s.pixT)}</td></tr><tr><td><b>Saldo final</b></td><td class="money"><b>${money(s.balance)}</b></td><td class="money"><b>${money(-s.balance)}</b></td></tr></tbody></table></div><p class="small">Saldo positivo = valor a receber; negativo = valor a pagar. Registre o PIX pelo ChatGPT no mês que está sendo quitado.</p>`,`<button class="btn" id="copyClosing">Copiar resumo</button>`)+panel('Repasses do mês','Acertos já registrados',transferTable(r))}
-function render(){const names={overview:'Visão geral',expenses:'Despesas',installments:'Parcelas',transfers:'Repasses',closing:'Fechamento'};$('heading').textContent=names[state.view];document.querySelectorAll('[data-view]').forEach(n=>{n.classList.toggle('active',n.dataset.view===state.view);n.setAttribute('aria-current',n.dataset.view===state.view?'page':'false')});let on=state.mode!=='off';$('gate').hidden=on;$('dashboard').hidden=!on;$('refresh').hidden=state.mode!=='live';$('auth').textContent=state.mode==='live'?'Sair':state.mode==='demo'?'Conectar Google':'Conectar Google';$('status').textContent=state.mode==='live'?'Google Sheets':state.mode==='demo'?'Demonstração':'Desconectado';$('statusdot').className='dot '+(state.mode==='live'?'live':state.mode==='demo'?'demo':'');$('month').value=state.month;if(!on)return;let {e,r}=monthData(),s=summary(e,r);$('sync').textContent=state.mode==='demo'?'Dados fictícios • BRL':state.loaded?'Atualizado às '+state.loaded.toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit'}):'Referência mensal • BRL';$('view').innerHTML=state.view==='overview'?overview(e,r,s):state.view==='expenses'?expenses(e):state.view==='installments'?installments():state.view==='transfers'?hero(s)+panel('Histórico de repasses','PIX do mês de referência, não necessariamente da data do pagamento.',transferTable(r)):closing(s,r);if(state.view==='expenses'){updateExpenseResults();$('search').oninput=ev=>{state.search=ev.target.value;updateExpenseResults()};$('payer').onchange=ev=>{state.payer=ev.target.value;updateExpenseResults()};$('cat').onchange=ev=>{state.cat=ev.target.value;updateExpenseResults()};$('csv').onclick=()=>exportCSV(filtered(e))}if($('copyClosing'))$('copyClosing').onclick=async()=>{let text=`Duo — ${fmtMonth(state.month)}\nDespesas: ${money(s.total)}\nThomas pagou: ${money(s.paidT)}\nLaísa pagou: ${money(s.paidL)}\n${who(s.balance)}: ${money(Math.abs(s.balance))}`;try{await navigator.clipboard.writeText(text);$('copyClosing').textContent='Copiado!'}catch{show('Não foi possível copiar automaticamente.','error')}};document.querySelectorAll('[data-go]').forEach(n=>n.onclick=()=>go(n.dataset.go))}
-function show(msg,kind=''){let n=$('notice');n.hidden=!msg;n.textContent=msg;n.className='notice '+kind}function showStateNotice(){if(state.mode==='demo')show('Modo demonstração: valores fictícios, sem conexão com a planilha.');else if(state.issues.length)show(`${state.issues.length} linha(s) inválida(s) ou duplicada(s) ignorada(s). O saldo pode estar incompleto. ${state.issues.slice(0,3).join(' • ')}`,'error');else show('')}
-function go(v){state.view=v;state.search='';state.payer='';state.cat='';render()}
-function setMonth(m){if(/^\d{4}-\d{2}$/.test(m)){state.month=m;render()}}
-function exportCSV(e){let safe=v=>{let s=String(v??'');if(/^[\s]*[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'},num=c=>(c/100).toFixed(2).replace('.',',');let rows=[['Data','Referência','Descrição','Categoria','Pagador','Valor','Thomas','Laísa','Parcela','ID'],...e.map(x=>[fmtDate(x.date),x.month,x.description,x.category,x.payer,num(x.amount),num(x.t),num(x.l),x.part+'/'+x.total,x.id])];let blob=new Blob(['\ufeff'+rows.map(r=>r.map(safe).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`duo-${state.month}${state.mode==='demo'?'-demo':''}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-function getClient(){try{return CONFIG.clientId||localStorage.getItem('duoOAuthClient')||''}catch{return CONFIG.clientId}}
-function signOut(){let token=state.token;state.token=null;state.expiry=0;state.mode='off';state.expenses=[];state.transfers=[];state.issues=[];state.loaded=null;state.loading=false;show('');render();if(token&&window.google?.accounts?.oauth2)google.accounts.oauth2.revoke(token,()=>{})}
-let authGeneration=0;
-function connect(){if(state.loading)return;let clientId=getClient();if(!clientId){if(state.mode==='demo'){state.mode='off';state.expenses=[];state.transfers=[];render()}$('setup').open=true;show('Configure o Client ID OAuth antes de conectar. Veja o README do projeto.');return}if(location.protocol==='file:'){show('Para conectar ao Google, abra o painel publicado por HTTPS ou em localhost autorizado. O arquivo local permite apenas demonstração.','error');return}if(!window.google?.accounts?.oauth2){show('Biblioteca de login do Google indisponível. Confira sua conexão e recarregue a página.','error');return}let gen=++authGeneration;try{let client=google.accounts.oauth2.initTokenClient({client_id:clientId,scope:SCOPE,include_granted_scopes:false,callback:async resp=>{if(gen!==authGeneration)return;if(resp.error){show('Autorização não concluída: '+resp.error,'error');return}if(!resp.access_token||!google.accounts.oauth2.hasGrantedAllScopes(resp,SCOPE)){show('Permissão de leitura do Google Sheets não concedida.','error');return}state.token=resp.access_token;state.expiry=Date.now()+Number(resp.expires_in||3600)*1000;await load()},error_callback:e=>show('Não foi possível abrir ou concluir o login Google. '+(e.type||''),'error')});client.requestAccessToken({prompt:'select_account'})}catch(e){show('Falha ao iniciar login: '+e.message,'error')}}
-async function load(){if(state.loading)return;if(!state.token||Date.now()>=state.expiry-10000){connect();return}state.loading=true;$('refresh').disabled=true;$('refresh').textContent='Atualizando…';show('Consultando planilha…');let token=state.token;try{let params=new URLSearchParams();params.append('ranges','Despesas!A:N');params.append('ranges','Repasses!A:H');params.set('valueRenderOption','UNFORMATTED_VALUE');params.set('dateTimeRenderOption','SERIAL_NUMBER');let res=await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${CONFIG.spreadsheetId}/values:batchGet?${params}`,{headers:{Authorization:`Bearer ${token}`},cache:'no-store'});if(token!==state.token)return;if(res.status===401){state.token=null;state.expiry=0;throw Error('Sessão expirada. Clique em Atualizar para autorizar novamente.')}if(res.status===403)throw Error('Sem acesso à planilha ou API Sheets desativada. Confira a conta Google e a configuração do projeto.');if(!res.ok)throw Error('Google Sheets retornou HTTP '+res.status);let json=await res.json();if(token!==state.token)return;let ranges=json.valueRanges||[],er=ranges[0]?.values||[],rr=ranges[1]?.values||[];if(er[0]?.[0]!=='ID'||er[0]?.[6]!=='Valor da parcela (R$)'||rr[0]?.[0]!=='ID'||rr[0]?.[5]!=='Valor (R$)')throw Error('Estrutura da planilha diferente do modelo Duo.');let e=parse(er,'Despesas'),r=parse(rr,'Repasses');state.expenses=e.result;state.transfers=r.result;state.issues=[...e.issues,...r.issues];state.mode='live';state.loaded=new Date();render();showStateNotice()}catch(e){if(state.mode==='demo'){state.expenses=[];state.transfers=[];state.mode='off';render()}show('Não foi possível sincronizar. '+e.message+(state.mode==='live'?' Exibindo a última leitura em memória.':''),'error')}finally{state.loading=false;$('refresh').disabled=false;$('refresh').textContent='Atualizar'}}
-function demo(){state.token=null;state.expiry=0;state.mode='demo';state.month=currentMonth();state.loaded=null;state.issues=[];let m=state.month,dt=m+'-08';state.expenses=[['Mercado semanal','Mercado','Thomas',38000],['Jantar','Alimentação','Laísa',18000],['Condomínio','Moradia','Thomas',72000],['Farmácia','Saúde','Laísa',9600],['Pet shop','Pets','Laísa',15500],['Energia elétrica','Moradia','Thomas',18200]].map(([description,category,payer,amount],i)=>({id:'demo-'+i,date:m+'-'+String(i+1).padStart(2,'0'),month:m,description,category,payer,amount,t:Math.round(amount/2),l:amount-Math.round(amount/2),part:1,total:1,purchase:'demo-'+i,note:''}));for(let i=0;i<3;i++)state.expenses.push({id:'demo-trip-'+i,date:dt,month:shift(m,i),description:'Passagem aérea',category:'Viagem',payer:'Laísa',amount:30000,t:15000,l:15000,part:i+1,total:3,purchase:'demo-trip',note:'Exemplo fictício'});state.transfers=[{id:'demo-pix',date:m+'-09',month:m,from:'Laísa',to:'Thomas',amount:5000,note:'Acerto parcial fictício'}];go('overview');showStateNotice()}
-$('auth').onclick=()=>{if(state.mode==='live'){authGeneration++;signOut()}else connect()};$('gateAuth').onclick=connect;$('demo').onclick=demo;$('refresh').onclick=load;$('saveClient').onclick=()=>{let id=$('clientInput').value.trim();if(!/^[\w.-]+\.apps\.googleusercontent\.com$/.test(id)){show('Informe um Client ID OAuth válido, terminado em .apps.googleusercontent.com.','error');return}try{localStorage.setItem('duoOAuthClient',id);show('Configuração salva neste navegador. Clique em Conectar Google.')}catch{show('Não foi possível salvar a configuração. Configure o ID no código.','error')}};$('clientInput').value=getClient();$('month').onchange=e=>setMonth(e.target.value);$('prev').onclick=()=>setMonth(shift(state.month,-1));$('next').onclick=()=>setMonth(shift(state.month,1));$('today').onclick=()=>setMonth(currentMonth());document.querySelectorAll('[data-view]').forEach(n=>n.onclick=()=>go(n.dataset.view));render();if(new URLSearchParams(location.search).get('demo')==='1')demo();
-</script></body></html>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <p class="eyebrow">Teste técnico</p>
+      <h1>Montar carrinho com 2 marmitas</h1>
+      <p class="intro">
+        Este teste vai abrir uma única janela da Nutridata e adicionar os dois produtos em sequência.
+        No final, a própria loja será aberta para você conferir o carrinho.
+      </p>
+
+      <div class="products">
+        <div class="product">
+          <strong>Frango Cítrico ao Maracujá</strong>
+          <span>SKU A100 · ID 403584571</span>
+        </div>
+        <div class="product">
+          <strong>Tilápia Cítrica em Ervas</strong>
+          <span>SKU A300 · ID 403584569</span>
+        </div>
+      </div>
+
+      <button id="testar" type="button">TESTAR CARRINHO COM 2 MARMITAS</button>
+      <div id="status" aria-live="polite"></div>
+
+      <p class="note">
+        Se o navegador bloquear a janela, permita pop-ups para esta página e tente novamente.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('testar');
+      const status = document.getElementById('status');
+
+      const frango = 'https://www.nutridatacozinha.com.br/store/cart/item/403584571/add';
+      const tilapia = 'https://www.nutridatacozinha.com.br/store/cart/item/403584569/add';
+      const loja = 'https://www.nutridatacozinha.com.br/';
+
+      function setStatus(text, kind) {
+        status.className = kind;
+        status.textContent = text;
+      }
+
+      btn.addEventListener('click', function () {
+        btn.disabled = true;
+        setStatus('Abrindo a Nutridata e adicionando o primeiro produto…', 'working');
+
+        const popup = window.open(frango, 'nutridata-cart-builder', 'width=900,height=760');
+
+        if (!popup) {
+          btn.disabled = false;
+          setStatus('O navegador bloqueou a janela. Permita pop-ups para esta página e clique novamente.', 'error');
+          return;
+        }
+
+        setTimeout(function () {
+          try {
+            popup.location.href = tilapia;
+            setStatus('Primeiro produto enviado. Adicionando o segundo…', 'working');
+          } catch (e) {
+            setStatus('A janela abriu, mas o navegador impediu a segunda navegação automática.', 'error');
+          }
+        }, 2500);
+
+        setTimeout(function () {
+          try {
+            popup.location.href = loja;
+            setStatus('Teste enviado. Na janela da Nutridata que abriu, clique no carrinho e confira se há 2 itens.', 'ok');
+          } catch (e) {
+            setStatus('Os produtos foram enviados. Confira o carrinho na janela da Nutridata que abriu.', 'ok');
+          }
+          btn.disabled = false;
+        }, 5200);
+      });
+    })();
+  </script>
+</body>
+</html>
